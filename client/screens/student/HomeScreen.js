@@ -317,9 +317,12 @@ export default function HomeScreen({ navigation, route }) {
           const allPrevDone = ci === 0 || chapters.slice(0, ci).every(ch =>
             (ch.sections ?? []).every(s => completedIds.has(s.id))
           );
-	  const isCiOOO = ci.outOfOrderSections ?? 0;
+	  const isCiOOO = chapter?.outOfOrderSections ?? 0;
 	  const isOutOfOrder = (isCiOOO === 1)? true : false;
-
+	  console.log("------------__CHAPTER-----");
+	  console.log(chapter);
+	  console.log(chapter?.outOfOrderSections);
+	  console.log(isOutOfOrder);
           return (
             <View key={chapter.id}>
               <ChapterBanner
@@ -335,6 +338,8 @@ export default function HomeScreen({ navigation, route }) {
                     ? getSectionStatus(section, sections)
                     : 'locked';
 		  if(status == 'locked' && isOutOfOrder) status = 'next';
+		  console.log("SECTION");
+		  console.log(status);
                   return (
                     <View key={section.id} style={{ alignItems: 'center' }}>
                       {si > 0 && <PathConnector fromIndex={si - 1} toIndex={si} />}

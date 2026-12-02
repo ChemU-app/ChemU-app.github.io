@@ -23,6 +23,8 @@ export default function ChapterOptionsModal({
   const [saving, setSaving] = useState(false);
   const [isOutOfOrder, setIsOutOfOrder] = useState(false);
 
+  console.log(chapter);
+
   useEffect(() => {
 	if(!visible){
 		setIsOutOfOrder(false);
@@ -39,10 +41,11 @@ export default function ChapterOptionsModal({
 	setSaving(true)
 	try{
 		await api.patch(
-			`/chapters/${chapter.courseId}/chapters/${chapter.id}/update`,
+			`/chapters/${chapter.courseId}/chapters/${chapter.id}`,
 			body,
 			token
 		);
+		console.log("SSSS");
 		Alert.alert("Success", "Chapter updated successfully.");
 		onClose?.();
 	}catch(error){
@@ -78,10 +81,6 @@ export default function ChapterOptionsModal({
 
           {loading ? (
             <ActivityIndicator size="large" />
-          ) : tags.length === 0 ? (
-            <Text style={styles.emptyText}>
-              No tags were found for this section.
-            </Text>
           ) : (
             <ScrollView>
 	      	<View style={styles.tagRow}>

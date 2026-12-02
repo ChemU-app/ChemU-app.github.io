@@ -187,8 +187,9 @@ function StatCell({ icon, iconColor, label, value, sub, barPct, barColor, bg }) 
 
 // ─── Chapter card ─────────────────────────────────────────────────────────────
 
-function ChapterCard({ chapter, orderIndex, sectionMode, stats, totalEnrolled, onPress }) {
+function ChapterCard({ chapter, orderIndex, sectionMode, stats, totalEnrolled, onPress, token }) {
   const num = orderIndex + 1;
+  const [editChapter, setEditChapter] = useState(false);
 
   // score colour band
   const score = stats?.avgScore ?? 0;
@@ -487,6 +488,7 @@ export default function CourseDetailScreen({ navigation, route }) {
                   key={ch.id}
                   chapter={ch}
                   orderIndex={i}
+		  token={token}
                   sectionMode={isSectionMode}
                   stats={statsMap[ch.id]}
                   totalEnrolled={totalEnrolled}

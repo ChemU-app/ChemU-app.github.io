@@ -1289,6 +1289,7 @@ async function getStudentCourseChapters(req, res) {
   {
 	var i = 0;
 	while(i < chapters.length){
+		
 		var j = 0;
 		while(j < chapters[i].sections.length){
 			var hidden = chapters[i].sections[j]?.hidden ?? 0;
@@ -1311,7 +1312,9 @@ async function getStudentCourseChapters(req, res) {
     id: ch.id,
     name: ch.name,
     description: ch.description,
+    outOfOrderSections: ch?.outOfOrderSections ?? 0,
     orderIndex: ch.orderIndex,
+    areSectionsOutOfOrder: ((ch.outOfOrderSections == 0)? false: true),
     sections: ch.sections.map(sec => {
       const completion = completionMap.get(sec.id);
       return {
