@@ -69,6 +69,7 @@ model Chapter {
   course      Course    @relation(fields: [courseId], references: [id])
   sections    Section[]
   badges      Badge[]
+  outOfOrderSections	Int @default(0)
 }
 
 model Section {

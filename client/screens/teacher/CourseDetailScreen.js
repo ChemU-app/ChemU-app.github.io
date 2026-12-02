@@ -13,6 +13,7 @@ import { api } from '../../lib/api';
 import { doExport } from '../../lib/exportCsv';
 import { ScreenSurface } from '../../components/base';
 import { colors, typeScale, screenPadding, radius } from '../../theme';
+import ChapterOptionsModal from '../../modals/ChapterOptionsModal';
 
 // ─── Sheet (slides up from bottom) ───────────────────────────────────────────
 
@@ -246,6 +247,17 @@ function ChapterCard({ chapter, orderIndex, sectionMode, stats, totalEnrolled, o
               <Text style={{ fontFamily: 'Outfit_500Medium', fontSize: 11, color: colors.neutral400 }}>No attempts yet</Text>
             </View>
           )}
+	  <View style={cStyles.rightChips}>
+		<Pressable onPress={()=>{setEditChapter(true)}}>
+			<Ionicons name="settings-outline" size={24}/>
+		</Pressable>
+	  	<ChapterOptionsModal
+			chapter={chapter}
+			visible={editChapter}
+			onClose={()=>{setEditChapter(false);}}
+			token={token}
+	 	 />
+	  </View>
         </View>
       )}
     </Pressable>
@@ -281,6 +293,7 @@ const cStyles = StyleSheet.create({
   statSub: { fontFamily: 'Outfit_500Medium', fontSize: 11, color: colors.neutral600 },
   barTrack: { height: 4, backgroundColor: '#fff', borderRadius: 99, overflow: 'hidden' },
   barFill: { height: 4, borderRadius: 99 },
+
 });
 
 // ─── Screen ───────────────────────────────────────────────────────────────────

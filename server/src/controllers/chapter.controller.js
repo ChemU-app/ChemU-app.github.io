@@ -48,7 +48,7 @@ async function createChapter(req, res) {
 
 async function patchChapter(req, res) {
   const { courseId, chapterId } = req.params;
-  const { name, description, badgeNames, badgeTitles } = req.body;
+  const { name, description, badgeNames, badgeTitles, outOfOrderSections } = req.body;
 
   const { error, status } = await ownedCourse(courseId, req.user.sub);
   if (error) return res.status(status).json({ error });
@@ -59,6 +59,9 @@ async function patchChapter(req, res) {
   const data = {};
   if (name?.trim()) data.name = name.trim();
   if (description?.trim()) data.description = description.trim();
+  if (outOfOrderSections) {
+	if(outOfOrderSections === 0 || outOfOrderSections === 1) data.outOfOrderSections = outOfOrderSections;
+  }
 
   const updatedChapter = Object.keys(data).length
     ? await prisma.chapter.update({ where: { id: chapterId }, data })
